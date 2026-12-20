@@ -147,6 +147,7 @@ jobs:
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
 
     - name: Fix Android 14 NDK platform library names
+      if: ${{ startsWith(github.event.inputs.MANIFEST_BRANCH, 'twrp-14') || startsWith(github.event.inputs.MANIFEST_BRANCH, 'twrp-15') }}
       run: |
         find bootable/recovery -type f \( -name "Android.mk" -o -name "Android.bp" \) -exec sed -i 's/-ndk_platform/-ndk/g' {} +
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
