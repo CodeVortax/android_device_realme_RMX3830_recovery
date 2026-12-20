@@ -104,7 +104,8 @@ jobs:
         # The cooked71 Unisoc DRM display fix is carried in this device tree
         # (patches/graphics_drm.cpp), so builds no longer depend on kyros70's
         # old android-12.1 branch staying online.
-        cp ./${{ inputs.DEVICE_PATH }}/patches/graphics_drm.cpp "${{ env.ORANGEFOX_ROOT }}/bootable/recovery/minuitwrp/graphics_drm.cpp"
+        cp "${{ env.ORANGEFOX_ROOT }}/${{ inputs.DEVICE_PATH }}/patches/graphics_drm.cpp" \
+           "${{ env.ORANGEFOX_ROOT }}/bootable/recovery/minuitwrp/graphics_drm.cpp"
         echo "Patched graphics_drm.cpp: $(wc -l < ${{ env.ORANGEFOX_ROOT }}/bootable/recovery/minuitwrp/graphics_drm.cpp) lines"
 
     - name: Apply fastbootd userspace patch
